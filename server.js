@@ -36,6 +36,14 @@ headers: {
 );
 
 if (!response.ok) {
+const apiError = await response.text();
+
+console.error(
+"API-Football Fehler:",
+response.status,
+apiError
+);
+
 return res.status(response.status).json({
 error: "API-Football konnte die Live-Daten nicht liefern."
 });
