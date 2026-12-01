@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloraBet - Velora Fruits</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+min-height: 100vh;
+background: radial-gradient(ellipse at top, #12351b, #020803 75%);
+color: white;
+font-family: Arial, sans-serif;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 5%;
+border-bottom: 1px solid #3d5a2b;
+background: #050905;
+}
+
+.logo {
+font-size: 27px;
+font-weight: 900;
+color: #e6b94f;
+letter-spacing: 1px;
+}
+
+.logo span {
+color: white;
+}
+
+.balance {
+background: #161d16;
+border: 1px solid #d6ad43;
+border-radius: 30px;
+padding: 12px 18px;
+color: #f5d36e;
+font-weight: bold;
+}
+
+main {
+max-width: 900px;
+margin: auto;
+padding: 25px 15px 50px;
+}
+
+h1 {
+text-align: center;
+color: #f2c85c;
+text-shadow: 0 2px 12px #8b5b00;
+margin: 12px 0 5px;
+}
+
+.subtitle {
+text-align: center;
+color: #b6c1b2;
+margin-bottom: 25px;
+}
+
+.jackpots {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+margin-bottom: 18px;
+}
+
+.jackpot {
+text-align: center;
+padding: 10px 4px;
+border: 2px solid #c8a43e;
+background: linear-gradient(#123c1b, #061108);
+border-radius: 8px;
+}
+
+.jackpot small {
+display: block;
+color: #d5c5a0;
+font-size: 11px;
+font-weight: bold;
+}
+
+.jackpot strong {
+display: block;
+color: #ffe16a;
+font-size: 18px;
+margin-top: 4px;
+}
+
+.machine {
+border: 4px solid #d3ad45;
+border-radius: 12px;
+background: #020702;
+padding: 10px;
+box-shadow: 0 0 25px #000, inset 0 0 15px #183d13;
+}
+
+.reels {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 5px;
+}
+
+.reel {
+display: grid;
+grid-template-rows: repeat(4, 1fr);
+min-width: 0;
+background: #071107;
+border: 2px solid #bda13e;
+overflow: hidden;
+}
+
+.symbol {
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 62px;
+font-size: clamp(28px, 7vw, 58px);
+background: linear-gradient(90deg, #061006, #142914, #061006);
+border-bottom: 1px solid #5b4a1e;
+text-shadow: 0 3px 5px black;
+}
+
+.symbol.win {
+background: #4c3b08;
+box-shadow: inset 0 0 18px #ffd84c;
+animation: glow 0.6s infinite alternate;
+}
+
+.symbol.bell-cell {
+position: relative;
+flex-direction: column;
+gap: 0;
+font-size: 38px;
+color: #ffd84c;
+background: linear-gradient(#2b1700, #100800);
+}
+
+.bell-icon {
+font-size: 38px;
+line-height: 1;
+filter: drop-shadow(0 2px 4px #000);
+}
+
+.bell-value {
+position: absolute;
+bottom: 4px;
+left: 2px;
+right: 2px;
+color: white;
+font-size: clamp(12px, 2.5vw, 22px);
+font-weight: 900;
+text-align: center;
+text-shadow: 0 2px 4px black;
+}
+
+.symbol.grand-cell {
+color: #ff3333;
+font-weight: 900;
+font-size: 24px;
+background: linear-gradient(#480000, #160000);
+text-shadow: 0 0 8px red;
+}
+
+@keyframes glow {
+from {
+filter: brightness(1);
+}
+to {
+filter: brightness(1.6);
+}
+}
+
+.info {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+padding: 18px 5px;
+text-align: center;
+}
+
+.info small {
+color: #aeb7a9;
+font-weight: bold;
+}
+
+.info strong {
+display: block;
+color: #ffdb53;
+font-size: 24px;
+margin-top: 4px;
+}
+
+.message {
+text-align: center;
+color: #f7d66b;
+min-height: 28px;
+font-weight: bold;
+font-size: 18px;
+}
+
+.bets {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 7px;
+margin: 15px 0;
+}
+
+.bet {
+background: linear-gradient(#444, #171717);
+border: 1px solid #777;
+color: white;
+border-radius: 8px;
+padding: 12px 2px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.bet.selected {
+background: linear-gradient(#6c9d27, #28520d);
+border: 2px solid #b5e75a;
+color: #fff;
+}
+
+.controls {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 18px;
+margin: 20px 0;
+}
+
+.spin {
+width: 125px;
+height: 125px;
+border-radius: 50%;
+border: 5px solid #c9a23d;
+background: radial-gradient(circle, #285b1b, #071107 70%);
+color: #f5d45f;
+font-size: 56px;
+font-weight: bold;
+cursor: pointer;
+box-shadow: 0 0 20px #000, inset 0 0 15px #426c24;
+}
+
+.spin:disabled {
+opacity: 0.5;
+cursor: wait;
+}
+
+.side-button {
+background: #171717;
+border: 1px solid #9c813a;
+color: #e7c55d;
+padding: 14px;
+border-radius: 10px;
+cursor: pointer;
+}
+
+footer {
+text-align: center;
+color: #72806e;
+font-size: 12px;
+padding: 20px;
+}
+
+@media (max-width: 520px) {
+.symbol {
+min-height: 65px;
+}
+
+.jackpot strong {
+font-size: 14px;
+}
+
+.spin {
+width: 95px;
+height: 95px;
+font-size: 42px;
+}
+
+.controls {
+gap: 8px;
+}
+
+.info strong {
+font-size: 19px;
+}
+}
+/* VELORABET LOBBY */
+
+#lobby {
+max-width: 1000px;
+margin: auto;
+padding: 25px 15px 50px;
+}
+
+.lobby-header {
+text-align: center;
+margin-bottom: 30px;
+}
+
+.lobby-header h1 {
+font-size: clamp(30px, 7vw, 48px);
+color: #e6b94f;
+letter-spacing: 3px;
+margin-bottom: 5px;
+}
+
+.lobby-header h1 span {
+color: white;
+}
+
+.lobby-header p {
+color: #aeb7a9;
+margin-top: 8px;
+}
+
+.lobby-categories {
+display: flex;
+gap: 10px;
+overflow-x: auto;
+margin-bottom: 25px;
+padding-bottom: 10px;
+}
+
+.category {
+flex-shrink: 0;
+padding: 12px 20px;
+border: 1px solid #393939;
+border-radius: 25px;
+background: #171717;
+color: white;
+font-weight: bold;
+}
+
+.category.active {
+background: #e6b94f;
+color: #111;
+border-color: #e6b94f;
+}
+
+#lobby h2 {
+color: #f2c85c;
+margin-bottom: 18px;
+}
+
+.game-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 14px;
+}
+
+.game-card {
+background: #151515;
+border: 1px solid #333;
+border-radius: 14px;
+overflow: hidden;
+cursor: pointer;
+transition: transform 0.2s;
+}
+
+.game-card:active {
+transform: scale(0.97);
+}
+
+.game-image {
+height: 150px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 10px;
+text-align: center;
+text-shadow: 0 3px 5px black;
+}
+
+.game-image span {
+font-size: 45px;
+}
+
+.game-image strong {
+font-size: 18px;
+font-weight: 900;
+}
+
+.fruits {
+background: radial-gradient(circle, #4c721c, #071107);
+color: #ffe16a;
+}
+
+.crown {
+background: radial-gradient(circle, #8d190e, #170000);
+color: #ffda55;
+}
+
+.hot {
+background: radial-gradient(circle, #276b18, #061006);
+color: #a8ff52;
+}
+
+.roulette {
+background: radial-gradient(circle, #185c3a, #020b06);
+color: #e6b94f;
+}
+
+.blackjack {
+background: radial-gradient(circle, #173e66, #030812);
+color: white;
+}
+
+.plinko {
+.mythos {
+background: radial-gradient(circle, #633b91, #160b27);
+color: #ffe6a0;
+}
+background: radial-gradient(circle, #4d1684, #10031d);
+color: #e7baff;
+}
+
+.game-title {
+display: flex;
+flex-direction: column;
+gap: 8px;
+padding: 12px;
+font-weight: bold;
+}
+
+.play-label {
+color: #e6b94f;
+font-size: 12px;
+}
+
+.coming {
+color: #888;
+font-size: 11px;
+}
+
+.lobby-footer {
+text-align: center;
+color: #777;
+font-size: 11px;
+margin-top: 35px;
+}
+
+#gameScreen {
+display: none;
+}
+
+.back-button {
+display: block;
+margin: 15px auto;
+padding: 12px 25px;
+background: #171717;
+color: #e6b94f;
+border: 1px solid #c9a23d;
+border-radius: 25px;
+font-weight: bold;
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+.game-image {
+height: 125px;
+}
+
+.game-image span {
+font-size: 38px;
+}
+
+.game-image strong {
+font-size: 14px;
+}
+
+.game-title {
+padding: 10px;
+font-size: 13px;
+}
+}
+
+/* Flüssige Walzenanimation: Symbole laufen nach unten */
+
+.reel {
+display: block !important;
+position: relative;
+height: 248px;
+overflow: hidden;
+}
+
+.reel-strip {
+display: flex;
+flex-direction: column;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+will-change: transform;
+}
+
+.reel-strip .symbol {
+flex: 0 0 var(--cell-height);
+height: var(--cell-height);
+min-height: 0;
+box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VELORA<span>BET</span></div>
+<div class="balance">🪙 <span id="balance">1.000</span> Coins</div>
+</header>
+<!-- VELORABET GAME LOBBY -->
+<section id="lobby">
+
+<div class="lobby-header">
+<h1>VELORA<span>BET</span></h1>
+<p>Deine virtuelle Gaming-Welt</p>
+</div>
+
+<div class="lobby-categories">
+<button class="category active">ALLE</button>
+<button class="category">SLOTS</button>
+<button class="category">BELIEBT</button>
+<button class="category">NEU</button>
+</div>
+
+<h2>Beliebte Spiele</h2>
+
+<div class="game-grid">
+<div class="game-card" onclick="openMythos()">
+<div class="game-image mythos">
+<span>⚡ 🏛️ ⚡</span>
+<strong>MYTHOS REELS</strong>
+</div>
+<div class="game-title">
+<span>Mythos Reels</span>
+<span class="play-label">SPIELEN</span>
+</div>
+</div>
+
+<div class="game-card" onclick="openFruits()">
+<div class="game-image fruits">
+<span>🍒 🍋 🍇</span>
+<strong>VELORA FRUITS</strong>
+</div>
+<div class="game-title">
+<span>Velora Fruits</span>
+<span class="play-label">SPIELEN</span>
+</div>
+</div>
+
+<div class="game-card">
+<div class="game-image crown">
+<span>👑</span>
+<strong>SHINING CROWN</strong>
+</div>
+<div class="game-title">
+<span>Shining Crown</span>
+<span class="coming">DEMNÄCHST</span>
+</div>
+</div>
+
+<div class="game-card">
+<div class="game-image hot">
+<span>🍀</span>
+<strong>BURNING HOT</strong>
+</div>
+<div class="game-title">
+<span>Burning Hot</span>
+<span class="coming">DEMNÄCHST</span>
+</div>
+</div>
+
+<div class="game-card">
+<div class="game-image roulette">
+<span>🎡</span>
+<strong>ROULETTE</strong>
+</div>
+<div class="game-title">
+<span>Velora Roulette</span>
+<span class="coming">DEMNÄCHST</span>
+</div>
+</div>
+
+<div class="game-card">
+<div class="game-image blackjack">
+<span>♠️ ♥️</span>
+<strong>BLACKJACK</strong>
+</div>
+<div class="game-title">
+<span>Velora Blackjack</span>
+<span class="coming">DEMNÄCHST</span>
+</div>
+</div>
+
+<div class="game-card">
+<div class="game-image plinko">
+<span>💎</span>
+<strong>VELORA PLINKO</strong>
+</div>
+<div class="game-title">
+<span>Velora Plinko</span>
+<span class="coming">DEMNÄCHST</span>
+</div>
+</div>
+
+</div>
+
+<div class="lobby-footer">
+VELORABET · VIRTUELLE COINS · KEIN GELDWERT
+</div>
+
+</section>
+
+<main id="gameScreen">
+<h1>🍒 VELORA FRUITS 🍉</h1>
+<div class="subtitle">Dein virtuelles Frucht-Slot-Erlebnis</div>
+
+<section class="jackpots">
+<div class="jackpot">
+<small>GRAND</small>
+<strong>10.000</strong>
+</div>
+
+<div class="jackpot">
+<small>MAJOR</small>
+<strong>5.000</strong>
+</div>
+
+<div class="jackpot">
+<small>MINOR</small>
+<strong>1.000</strong>
+</div>
+
+<div class="jackpot">
+<small>MINI</small>
+<strong>250</strong>
+</div>
+</section>
+
+<section class="machine">
+<div class="reels" id="reels"></div>
+</section>
+
+<div class="info">
+<div>
+<small>EINSATZ</small>
+<strong id="currentBet">5</strong>
+</div>
+
+<div>
+<small id="status">BEREIT</small>
+<strong id="lastWin">0</strong>
+</div>
+
+<div>
+<small>LETZTER GEWINN</small>
+<strong id="winDisplay">0</strong>
+</div>
+</div>
+
+<div class="message" id="message">
+Wähle deinen Einsatz und drücke SPIN!
+</div>
+
+<div class="bets">
+<button class="bet selected" data-bet="5">5</button>
+<button class="bet" data-bet="10">10</button>
+<button class="bet" data-bet="15">15</button>
+<button class="bet" data-bet="25">25</button>
+<button class="bet" data-bet="50">50</button>
+</div>
+
+<div class="controls">
+<button class="side-button" id="reset">↻<br>RESET</button>
+<button class="spin" id="spin">⟳</button>
+<button class="side-button" id="auto">▶<br>AUTO</button>
+</div>
+<button class="back-button" onclick="backToLobby()">
+← ZURÜCK ZUR LOBBY
+</button>
+</main>
+<section id="mythosScreen" style="display:none; width:100%;">
+<iframe
+src="VeloraPlay_MythosReels.html"
+title="Mythos Reels"
+style="width:100%; height:1000px; border:0; display:block;"
+allowfullscreen>
+</iframe>
+
+<button class="back-button" onclick="backToLobby()">
+← ZURÜCK ZUR LOBBY
+</button>
+</section>
+<footer>
+VeloraBet · Demo mit virtuellen Coins ohne Geldwert
+</footer>
+
+<script>
+"use strict";
+
+const symbols = [
+{ id: "cherry", icon: "🍒", value: 2, weight: 15 },
+{ id: "lemon", icon: "🍋", value: 2, weight: 15 },
+{ id: "orange", icon: "🍊", value: 3, weight: 14 },
+{ id: "watermelon", icon: "🍉", value: 4, weight: 12 },
+{ id: "grape", icon: "🍇", value: 5, weight: 10 },
+{ id: "diamond", icon: "💎", value: 10, weight: 5 },
+{ id: "seven", icon: "7️⃣", value: 15, weight: 3 },
+{ id: "bell", icon: "🔔", value: 20, weight: 3 },
+{ id: "grand", icon: "🔴", value: 50, weight: 0.5 },
+];
+
+let balance = 1000;
+let bet = 5;
+let spinning = false;
+let autoSpin = false;
+
+const reelsElement = document.getElementById("reels");
+const spinButton = document.getElementById("spin");
+const message = document.getElementById("message");
+
+function getBellValue() {
+const roll = Math.random();
+let multiplier;
+
+if (roll < 0.40) {
+multiplier = 30;
+} else if (roll < 0.70) {
+multiplier = 100;
+} else if (roll < 0.88) {
+multiplier = 300;
+} else if (roll < 0.97) {
+multiplier = 1000;
+} else {
+multiplier = 2000;
+}
+
+return Math.min(100000, bet * multiplier);
+}
+
+function randomSymbol() {
+const bellWeight = 3 + bet / 10;
+
+const weightedSymbols = symbols.map(symbol => ({
+...symbol,
+weight: symbol.id === "bell"
+? bellWeight
+: symbol.weight
+}));
+
+const totalWeight = weightedSymbols.reduce(
+(sum, symbol) => sum + symbol.weight,
+0
+);
+
+let roll = Math.random() * totalWeight;
+
+for (const symbol of weightedSymbols) {
+roll -= symbol.weight;
+
+if (roll <= 0) {
+if (symbol.id === "bell") {
+return {
+...symbol,
+value: getBellValue()
+};
+}
+
+return { ...symbol };
+}
+}
+
+return { ...weightedSymbols[0] };
+}
+
+function renderSymbol(cell, symbol) {
+cell.classList.remove("bell-cell", "grand-cell", "win");
+cell.dataset.symbolId = symbol.id;
+
+if (symbol.id === "bell") {
+cell.classList.add("bell-cell");
+
+cell.innerHTML = `
+<span class="bell-icon">🔔</span>
+<span class="bell-value">
+${symbol.value.toLocaleString("de-DE")}
+</span>
+`;
+} else if (symbol.id === "grand") {
+cell.classList.add("grand-cell");
+cell.innerHTML = "🔴<br>GRAND";
+} else {
+cell.textContent = symbol.icon;
+}
+}
+
+function createReels() {
+reelsElement.innerHTML = "";
+
+for (let col = 0; col < 5; col++) {
+const reel = document.createElement("div");
+reel.className = "reel";
+
+for (let row = 0; row < 4; row++) {
+const cell = document.createElement("div");
+cell.className = "symbol";
+
+renderSymbol(cell, randomSymbol());
+
+reel.appendChild(cell);
+}
+
+reelsElement.appendChild(reel);
+}
+}
+
+function updateBalance() {
+document.getElementById("balance").textContent =
+balance.toLocaleString("de-DE");
+}
+
+function updateBet() {
+document.getElementById("currentBet").textContent =
+bet.toLocaleString("de-DE");
+}
+
+document.querySelectorAll(".bet").forEach(button => {
+button.addEventListener("click", () => {
+if (spinning) return;
+
+bet = Number(button.dataset.bet);
+
+document.querySelectorAll(".bet").forEach(b => {
+b.classList.remove("selected");
+});
+
+button.classList.add("selected");
+updateBet();
+});
+});
+
+function calculateWin(grid) {
+let totalWin = 0;
+const winningCells = [];
+let jackpot = "";
+
+// Vier waagerechte Gewinnlinien
+for (let row = 0; row < 4; row++) {
+const line = grid.map(column => column[row]);
+const first = line[0];
+
+let count = 1;
+
+while (
+count < 5 &&
+line[count].id === first.id
+) {
+count++;
+}
+
+// Glocken-Jackpots
+if (first.id === "bell" && count >= 3) {
+if (count === 5) {
+totalWin += 10000;
+jackpot = "GRAND JACKPOT";
+} else if (count === 4) {
+totalWin += 5000;
+jackpot = "MAJOR JACKPOT";
+} else {
+totalWin += 1000;
+jackpot = "MINOR JACKPOT";
+}
+
+for (let col = 0; col < count; col++) {
+winningCells.push([col, row]);
+}
+
+continue;
+}
+
+// Mini-Jackpot: mindestens drei Siebenen
+if (first.id === "seven" && count >= 3) {
+totalWin += 250;
+jackpot = "MINI JACKPOT";
+
+for (let col = 0; col < count; col++) {
+winningCells.push([col, row]);
+}
+
+continue;
+}
+
+// Normale Gewinnkombinationen
+if (count >= 3) {
+const item = symbols.find(s => s.id === first.id);
+
+const multiplier =
+count === 3 ? 2 :
+count === 4 ? 5 :
+10;
+
+totalWin += bet * item.value * multiplier;
+
+for (let col = 0; col < count; col++) {
+winningCells.push([col, row]);
+}
+}
+}
+
+return {
+totalWin,
+winningCells,
+jackpot
+};
+}
+
+function showWinningCells(cells) {
+document.querySelectorAll(".reel").forEach((reel, col) => {
+reel.querySelectorAll(".symbol").forEach((cell, row) => {
+if (
+cells.some(([c, r]) => c === col && r === row)
+) {
+cell.classList.add("win");
+}
+});
+});
+}
+
+function sleep(ms) {
+return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function spin() {
+if (spinning) return;
+
+if (balance < bet) {
+message.textContent =
+"Nicht genug Coins! Drücke RESET für neue Demo-Coins.";
+
+autoSpin = false;
+return;
+}
+
+spinning = true;
+spinButton.disabled = true;
+
+document.getElementById("status").textContent = "DREHT...";
+document.getElementById("lastWin").textContent = "0";
+document.getElementById("winDisplay").textContent = "0";
+
+message.textContent = "Die Walzen drehen sich...";
+
+balance -= bet;
+updateBalance();
+
+document.querySelectorAll(".symbol").forEach(cell => {
+cell.classList.remove("win");
+});
+
+// Endgültiges Ergebnis vor der Animation festlegen
+const finalGrid = [];
+const finalSymbols = [];
+
+for (let col = 0; col < 5; col++) {
+const column = [];
+
+for (let row = 0; row < 4; row++) {
+const symbol = randomSymbol();
+
+column.push(symbol);
+finalSymbols.push(symbol);
+}
+
+finalGrid.push(column);
+}
+
+
+// FLÜSSIGE WALZENANIMATION
+
+// FLÜSSIGE WALZENANIMATION: Symbole laufen nach unten
+
+const reels = document.querySelectorAll(".reel");
+
+const reelAnimations = Array.from(reels).map(async (reel, col) => {
+
+// Jede Walze startet etwas später als die vorherige
+await sleep(col * 120);
+
+// Höhe einer einzelnen Symbol-Zelle
+const reelHeight = reel.clientHeight;
+const cellHeight = reelHeight / 4;
+
+// Anzahl der zufälligen Symbole vor dem Endergebnis
+const randomCount = 12 + col * 4;
+
+// Beweglichen Symbolstreifen erstellen
+const strip = document.createElement("div");
+strip.className = "reel-strip";
+
+strip.style.setProperty("--cell-height", `${cellHeight}px`);
+strip.style.transform = `translateY(-${randomCount * cellHeight}px)`;
+
+// Zuerst kommen die festgelegten Gewinnsymbole
+// Diese werden am Ende sichtbar sein
+for (let row = 0; row < 4; row++) {
+const cell = document.createElement("div");
+cell.className = "symbol";
+cell.style.height = `${cellHeight}px`;
+
+renderSymbol(cell, finalGrid[col][row]);
+
+strip.appendChild(cell);
+}
+
+// Danach kommen viele zufällige Symbole,
+// die während der Drehung nach unten laufen
+for (let i = 0; i < randomCount; i++) {
+const cell = document.createElement("div");
+cell.className = "symbol";
+cell.style.height = `${cellHeight}px`;
+
+renderSymbol(cell, randomSymbol());
+
+strip.appendChild(cell);
+}
+
+// Alte Symbole der Walze entfernen
+reel.innerHTML = "";
+
+// Beweglichen Streifen einsetzen
+reel.appendChild(strip);
+
+// Browser soll die Startposition zuerst sichtbar zeichnen
+await new Promise(resolve => requestAnimationFrame(resolve));
+await new Promise(resolve => requestAnimationFrame(resolve));
+
+// Drehdauer: jede Walze stoppt etwas später
+const duration = 900 + col * 180;
+
+// Bewegung nach unten aktivieren
+strip.style.transition =
+`transform ${duration}ms cubic-bezier(0.12, 0.65, 0.18, 1)`;
+
+// Symbole laufen nach unten bis zum endgültigen Ergebnis
+strip.style.transform = "translateY(0px)";
+
+// Warten, bis diese Walze vollständig gestoppt hat
+await sleep(duration);
+
+// Bewegungsstreifen entfernen
+reel.innerHTML = "";
+
+// Endgültige 4 Symbole einsetzen
+for (let row = 0; row < 4; row++) {
+const cell = document.createElement("div");
+cell.className = "symbol";
+
+renderSymbol(cell, finalGrid[col][row]);
+
+reel.appendChild(cell);
+}
+});
+
+// Warten, bis alle fünf Walzen gestoppt haben
+await Promise.all(reelAnimations);
+
+// Endgültiges Ergebnis für die Gewinnberechnung verwenden
+const grid = finalGrid;
+
+const result = calculateWin(grid);
+
+
+// Glocken und GRAND-Symbole zählen
+const bellSymbols = finalSymbols.filter(
+symbol => symbol.id === "bell"
+);
+
+const grandCount = finalSymbols.filter(
+symbol => symbol.id === "grand"
+).length;
+
+let jackpotWin = 0;
+
+// 20 Glocken = Vollbild-Jackpot
+if (bellSymbols.length === 20) {
+jackpotWin = 100000;
+}
+
+// 5 oder mehr Glocken = Glocken-Bonus
+else if (bellSymbols.length >= 5) {
+jackpotWin = bellSymbols.reduce(
+(sum, symbol) => sum + symbol.value,
+0
+);
+}
+
+// 3 oder mehr GRAND-Symbole = GRAND-Jackpot
+if (grandCount >= 3) {
+jackpotWin = Math.max(jackpotWin, 100000);
+}
+
+// Jackpot zum normalen Gewinn addieren
+result.totalWin += jackpotWin;
+
+if (result.totalWin > 0) {
+balance += result.totalWin;
+updateBalance();
+
+showWinningCells(result.winningCells);
+
+if (jackpotWin > 0) {
+message.textContent =
+"🏆 JACKPOT-BONUS! +" +
+jackpotWin.toLocaleString("de-DE") +
+" Coins";
+} else if (result.jackpot !== "") {
+message.textContent =
+"🏆 " + result.jackpot + "! +" +
+result.totalWin.toLocaleString("de-DE") +
+" Coins";
+} else {
+message.textContent =
+"🎉 GEWINN! +" +
+result.totalWin.toLocaleString("de-DE") +
+" Coins";
+}
+
+document.getElementById("lastWin").textContent =
+result.totalWin.toLocaleString("de-DE");
+
+document.getElementById("winDisplay").textContent =
+result.totalWin.toLocaleString("de-DE");
+
+} else {
+message.textContent =
+"Kein Gewinn diesmal. Versuch es erneut!";
+}
+
+document.getElementById("status").textContent = "FERTIG";
+
+spinning = false;
+spinButton.disabled = false;
+
+if (autoSpin && balance >= bet) {
+await sleep(600);
+spin();
+} else {
+autoSpin = false;
+}
+}
+
+spinButton.addEventListener("click", spin);
+
+document.getElementById("reset").addEventListener("click", () => {
+if (spinning) return;
+
+autoSpin = false;
+balance = 1000;
+
+updateBalance();
+
+message.textContent =
+"Deine Demo-Coins wurden zurückgesetzt.";
+});
+
+document.getElementById("auto").addEventListener("click", () => {
+if (spinning) {
+autoSpin = false;
+
+message.textContent =
+"Auto-Spin wird nach dieser Drehung beendet.";
+
+return;
+}
+
+autoSpin = !autoSpin;
+
+if (autoSpin) {
+spin();
+}
+});
+function openFruits() {
+document.getElementById("lobby").style.display = "none";
+document.getElementById("gameScreen").style.display = "block";
+}
+function openMythos() {
+document.getElementById("lobby").style.display = "none";
+document.getElementById("gameScreen").style.display = "none";
+document.getElementById("mythosScreen").style.display = "block";
+}
+
+function backToLobby() {
+document.getElementById("gameScreen").style.display = "none";
+document.getElementById("mythosScreen").style.display = "none";
+document.getElementById("lobby").style.display = "block";
+}
+
+createReels();
+updateBalance();
+updateBet();
+window.openMythos = function() {
+document.getElementById("lobby").style.display = "none";
+document.getElementById("gameScreen").style.display = "none";
+document.getElementById("mythosScreen").style.display = "block";
+};
+</script>
+
+</body>
+</html>

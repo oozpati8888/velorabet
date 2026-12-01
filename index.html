@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloraBet</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #080808;
+color: white;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 24px 7%;
+border-bottom: 1px solid #282828;
+}
+
+.logo {
+font-size: 30px;
+font-weight: bold;
+letter-spacing: 2px;
+color: #d7b46a;
+}
+
+.logo span {
+color: white;
+}
+
+.balance {
+color: #d7b46a;
+border: 1px solid #8e713c;
+padding: 10px 18px;
+border-radius: 8px;
+}
+
+.hero {
+text-align: center;
+padding: 90px 20px 60px;
+}
+
+.hero h1 {
+font-size: clamp(38px, 7vw, 76px);
+margin: 0 0 20px;
+}
+
+.hero h1 span {
+color: #d7b46a;
+}
+
+.hero p {
+color: #aaa;
+font-size: 18px;
+line-height: 1.6;
+}
+
+.button {
+display: inline-block;
+margin-top: 25px;
+padding: 15px 32px;
+background: #d7b46a;
+color: #080808;
+text-decoration: none;
+font-weight: bold;
+border-radius: 8px;
+}
+
+.games {
+padding: 35px 7% 80px;
+}
+
+.games h2 {
+text-align: center;
+font-size: 32px;
+margin-bottom: 35px;
+}
+
+.game-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 22px;
+max-width: 1100px;
+margin: auto;
+}
+
+.game {
+background: #151515;
+border: 1px solid #333;
+border-radius: 14px;
+padding: 35px 20px;
+text-align: center;
+}
+
+.game .emoji {
+font-size: 48px;
+}
+
+.game h3 {
+color: #d7b46a;
+font-size: 23px;
+}
+
+.game p {
+color: #aaa;
+}
+
+footer {
+text-align: center;
+padding: 25px;
+color: #777;
+border-top: 1px solid #282828;
+font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VELORA<span>BET</span></div>
+<div class="balance">🪙 1.000 Coins</div>
+</header>
+
+<section class="hero">
+<h1>Welcome to <span>VeloraBet</span></h1>
+<p>
+Deine Welt. Deine Spiele. Dein Erlebnis.<br>
+Entdecke unsere virtuelle Casino-Spielwelt.
+</p>
+<a href="#games" class="button">SPIELE ENTDECKEN</a>
+</section>
+
+<section class="games" id="games">
+<h2>Unsere Spiele</h2>
+
+<div class="game-grid">
+
+<div class="game">
+<div class="emoji">🎰</div>
+<h3>Slots</h3>
+<p>Teste dein Glück mit virtuellen Coins.</p>
+</div>
+
+<div class="game">
+<div class="emoji">🎡</div>
+<h3>Roulette</h3>
+<p>Drehe das Rad in unserer Spielwelt.</p>
+</div>
+
+<div class="game">
+<div class="emoji">🃏</div>
+<h3>Blackjack</h3>
+<p>Spiele deine Karten richtig aus.</p>
+</div>
+<div class="game" onclick="window.location.href='live.html'">
+<div class="emoji">⚽</div>
+<h3>Live Fußball</h3>
+<p>Live-Spiele verfolgen und virtuelle Demo-Tipps abgeben.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+VeloraBet · Virtuelle Spielcoins ohne Geldwert
+</footer>
+
+</body>
+</html>
+

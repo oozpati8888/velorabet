@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloraBet | Live Football</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #07111d;
+color: #f4f7fb;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #0d1b2a;
+padding: 20px;
+border-bottom: 1px solid #20344a;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+font-size: 27px;
+font-weight: 900;
+letter-spacing: 1px;
+}
+
+.logo span {
+color: #00e5a8;
+}
+
+.header-right {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.balance {
+background: #14283a;
+padding: 12px 18px;
+border-radius: 10px;
+color: #00e5a8;
+font-weight: bold;
+}
+
+.lang-button {
+background: #1b3043;
+color: white;
+border: 1px solid #2a4359;
+padding: 12px 15px;
+border-radius: 9px;
+cursor: pointer;
+}
+
+.container {
+max-width: 1200px;
+margin: auto;
+padding: 25px 16px;
+}
+
+.hero {
+background: linear-gradient(120deg, #103b36, #10233a);
+padding: 28px;
+border-radius: 18px;
+margin-bottom: 25px;
+}
+
+.hero h1 {
+margin: 0 0 10px;
+font-size: 30px;
+}
+
+.hero p {
+color: #b8c9d8;
+margin: 0;
+}
+
+.live-label {
+color: #ff5364;
+font-weight: bold;
+margin-bottom: 12px;
+}
+
+.layout {
+display: grid;
+grid-template-columns: 1fr 320px;
+gap: 22px;
+}
+
+.section-title {
+font-size: 22px;
+margin: 0 0 15px;
+}
+
+.status-message {
+color: #8fa7bb;
+margin-bottom: 18px;
+line-height: 1.5;
+}
+
+.match {
+background: #101f2e;
+border: 1px solid #20354a;
+border-radius: 15px;
+padding: 18px;
+margin-bottom: 15px;
+}
+
+.match-top {
+display: flex;
+justify-content: space-between;
+color: #8fa7bb;
+font-size: 13px;
+margin-bottom: 18px;
+gap: 10px;
+}
+
+.live {
+color: #ff5364;
+font-weight: bold;
+white-space: nowrap;
+}
+
+.teams {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+align-items: center;
+gap: 10px;
+font-size: 16px;
+font-weight: bold;
+margin-bottom: 18px;
+}
+
+.team-away {
+text-align: right;
+}
+
+.score {
+color: #00e5a8;
+font-size: 24px;
+white-space: nowrap;
+}
+
+.odds-title {
+color: #8fa7bb;
+font-size: 12px;
+margin-bottom: 8px;
+}
+
+.odds {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+}
+
+.odd {
+background: #1b3043;
+border: 1px solid #2a4359;
+color: white;
+border-radius: 9px;
+padding: 13px 5px;
+cursor: pointer;
+text-align: center;
+}
+
+.odd:hover {
+border-color: #00e5a8;
+}
+
+.odd.selected {
+background: #00b989;
+color: #061a15;
+border-color: #00e5a8;
+}
+
+.odd small {
+display: block;
+margin-bottom: 6px;
+color: #b8c9d8;
+}
+
+.odd.selected small {
+color: #061a15;
+}
+
+.slip {
+background: #101f2e;
+border: 1px solid #20354a;
+border-radius: 15px;
+padding: 20px;
+height: fit-content;
+}
+
+.slip h2 {
+margin-top: 0;
+}
+
+.selection {
+background: #1b3043;
+padding: 13px;
+border-radius: 9px;
+margin-bottom: 15px;
+color: #b8c9d8;
+font-size: 14px;
+line-height: 1.5;
+}
+
+.selection-item {
+background: #243b50;
+padding: 12px;
+border-radius: 8px;
+margin-bottom: 10px;
+color: #f4f7fb;
+}
+
+.selection-item button {
+float: right;
+background: #ff5364;
+color: white;
+border: none;
+border-radius: 5px;
+padding: 4px 8px;
+cursor: pointer;
+}
+
+.selection-item small {
+display: block;
+color: #9fb5c8;
+margin-top: 5px;
+}
+
+.selection-empty {
+color: #9fb5c8;
+}
+
+
+input {
+width: 100%;
+padding: 13px;
+border-radius: 9px;
+border: 1px solid #2a4359;
+background: #07111d;
+color: white;
+font-size: 16px;
+margin: 10px 0;
+}
+
+.place-bet {
+width: 100%;
+background: #00e5a8;
+color: #061a15;
+border: none;
+padding: 15px;
+border-radius: 10px;
+font-weight: bold;
+font-size: 16px;
+cursor: pointer;
+}
+
+.place-bet:hover {
+background: #00c993;
+}
+
+.notice {
+color: #8fa7bb;
+font-size: 12px;
+line-height: 1.5;
+margin-top: 15px;
+}
+
+.message {
+margin-top: 12px;
+font-size: 14px;
+color: #00e5a8;
+line-height: 1.5;
+}
+
+.refresh-button {
+background: #1b3043;
+color: white;
+border: 1px solid #2a4359;
+padding: 10px 14px;
+border-radius: 8px;
+cursor: pointer;
+margin-bottom: 15px;
+}
+
+footer {
+text-align: center;
+color: #61788c;
+padding: 30px 15px;
+font-size: 12px;
+}
+
+@media (max-width: 800px) {
+.layout {
+grid-template-columns: 1fr;
+}
+
+.hero h1 {
+font-size: 24px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VELORA<span>BET</span></div>
+
+<div class="header-right">
+<button class="lang-button" id="langButton" onclick="toggleLanguage()">
+DE | TR
+</button>
+
+<div class="balance">
+<span id="balanceLabel">GELDWERT:</span>
+<span id="balance">1000</span>
+</div>
+</div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+<div class="live-label">● LIVE FOOTBALL</div>
+<h1 id="pageTitle">Live Fußball</h1>
+<p id="pageDescription">
+Spielinformationen und Wettschein.
+</p>
+</section>
+
+<div class="layout">
+
+<main>
+<h2 class="section-title" id="matchesTitle">
+Aktuelle Live-Spiele
+</h2>
+
+<button class="refresh-button" id="refreshButton" onclick="loadMatches()">
+↻ Spiele aktualisieren
+</button>
+
+<div class="status-message" id="loadStatus">
+Live-Spiele werden geladen ...
+</div>
+
+<div id="matches"></div>
+<hr style="margin:25px 0; border-color:#2a4359;">
+
+<h2>Alle Spiele des Tages</h2>
+
+<div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
+
+<input
+type="date"
+id="fixturesDate"
+style="padding:12px; border-radius:8px;"
+>
+
+<button
+class="refresh-button"
+onclick="loadFixtures()"
+>
+Spielplan laden
+</button>
+
+</div>
+
+<div id="fixturesStatus" class="status-message">
+Wähle ein Datum und lade den Spielplan.
+</div>
+
+<div id="fixturesList"></div>
+</main>
+
+<aside class="slip">
+<h2 id="slipTitle">Wettschein</h2>
+
+<div class="selection" id="selection">
+<div id="selectionList">Wähle deine Tipps aus.</div>
+
+<hr style="border-color:#2a4359;margin:12px 0;">
+
+<div>
+Kombiquote:
+<strong id="combinedOdds">1.00</strong>
+</div>
+</div>
+
+<label for="stake" id="stakeLabel">
+Virtueller Einsatz
+</label>
+
+<input id="stake" type="number" min="1" value="10">
+
+<p>
+<span id="potentialLabel">Möglicher Gewinn:</span>
+<strong id="potential">0</strong>
+</p>
+
+<button class="place-bet" id="betButton" onclick="placeBet()">
+    WETTE 
+</button>
+
+<div class="message" id="message"></div>
+
+<p class="notice" id="notice">
+Spielinformationen. Quoten und Geldwert.
+Echte Einsätze und Auszahlungen.
+</p>
+</aside>
+
+</div>
+</div>
+
+<footer>
+VELORABET · LIVE FOOTBALL 
+</footer>
+
+<script>
+
+// Mehrere Tipps gleichzeitig speichern
+const selectedBets = new Map();
+
+let currentLanguage = "de";
+
+const demoOdds = {
+home: 1.85,
+draw: 3.20,
+away: 4.10
+};
+
+const translations = {
+de: {
+balance: ":Geld Einsatz",
+title: "Live Fußball",
+description: "Spielinformationen und ein Wettschein.",
+matches: "Aktuelle Live-Spiele",
+refresh: "↻ Spiele aktualisieren",
+loading: "Echte Live-Spiele werden geladen ...",
+noMatches: "API-Football meldet momentan keine laufenden Spiele.",
+loadError: "Live-Spiele konnten nicht geladen werden. Prüfe, ob dein Server läuft.",
+slip: "Wettschein",
+choose: "Wähle zuerst eine Quote aus.",
+stake: "Einsatz",
+potential: "Möglicher Gewinn:",
+bet: "WETTE",
+notice: "Spielinformationen. Quoten und Geldwert. Einsätze und Auszahlung.",
+demoOdds: "Quoten – Live-Quoten",
+home: "Heimsieg",
+draw: "Unentschieden",
+away: "Auswärtssieg",
+invalidStake: "Bitte einen gültigen Einsatz eingeben.",
+notEnough: "Du hast nicht genug Geld.",
+selectFirst: "Bitte zuerst eine Quote auswählen.",
+accepted: "Wette angenommen!",
+status: "Live-Daten geladen.",
+minutes: "'",
+league: "Liga"
+},
+
+tr: {
+balance: "Bakiye:",
+title: "Canlı Futbol",
+description: "Gerçek maç bilgileri ve bahis kuponu.",
+matches: " Güncel Canlı Maçlar",
+refresh: "↻ Maçları yenile",
+loading: "Gerçek canlı maçlar yükleniyor ...",
+noMatches: "API-Football şu anda devam eden maç bildirmiyor.",
+loadError: "Canlı maçlar yüklenemedi. Sunucunun çalıştığını kontrol et.",
+slip: "Bahis Kuponu",
+choose: "Önce bir oran seç.",
+stake: "Bahis tutarı",
+potential: "Olası kazanc:",
+bet: "BAHİSİ YAP",
+notice: "Maç bilgileri. oranlar ve bakiye. Bahisler ve ödemeler.",
+demoOdds: "oranlar-Canlı oranlar",
+home: "Ev sahibi kazanır",
+draw: "Beraberlik",
+away: "Deplasman kazanır",
+invalidStake: "Lütfen geçerli bir bahis tutarı gir.",
+notEnough: "Yeterli bakiyen yok.",
+selectFirst: "Lütfen önce bir oran seç.",
+accepted: "bahsi kabul edildi!",
+status: "Canlı veriler yüklendi.",
+minutes: "'",
+league: "Lig"
+}
+};
+
+function t(key) {
+return translations[currentLanguage][key];
+}
+
+function toggleLanguage() {
+currentLanguage = currentLanguage === "de" ? "tr" : "de";
+document.documentElement.lang = currentLanguage;
+document.getElementById("langButton").textContent =
+currentLanguage === "de" ? "DE | TR" : "TR | DE";
+
+document.getElementById("balanceLabel").textContent = t("balance");
+document.getElementById("pageTitle").textContent = t("title");
+document.getElementById("pageDescription").textContent = t("description");
+document.getElementById("matchesTitle").textContent = t("matches");
+document.getElementById("refreshButton").textContent = t("refresh");
+document.getElementById("slipTitle").textContent = t("slip");
+document.getElementById("stakeLabel").textContent = t("stake");
+document.getElementById("potentialLabel").textContent = t("potential");
+document.getElementById("betButton").textContent = t("bet");
+document.getElementById("notice").textContent = t("notice");
+
+updateSelectionText();
+updatePotential();
+
+loadMatches();
+}
+
+function escapeHtml(value) {
+return String(value ?? "").replace(/[&<>"']/g, character => {
+const replacements = {
+"&": "&amp;",
+"<": "&lt;",
+">": "&gt;",
+'"': "&quot;",
+"'": "&#39;"
+};
+return replacements[character];
+});
+}
+
+function getMatchMinute(match) {
+const elapsed = match.fixture?.status?.elapsed;
+const status = match.fixture?.status?.short || "LIVE";
+
+if (elapsed !== null && elapsed !== undefined) {
+return elapsed + t("minutes");
+}
+
+return status;
+}
+
+function renderMatch(match) {
+const fixtureId = match.fixture?.id;
+const league = match.league?.name || t("league");
+const country = match.league?.country || "";
+const home = match.teams?.home?.name || "Home";
+const away = match.teams?.away?.name || "Away";
+
+const homeGoals = match.goals?.home ?? 0;
+const awayGoals = match.goals?.away ?? 0;
+
+const minute = getMatchMinute(match);
+
+return `
+<div class="match">
+<div class="match-top">
+<span>${escapeHtml(country)} · ${escapeHtml(league)}</span>
+<span class="live">● ${escapeHtml(minute)}</span>
+</div>
+
+<div class="teams">
+<span>${escapeHtml(home)}</span>
+<span class="score">${homeGoals} : ${awayGoals}</span>
+<span class="team-away">${escapeHtml(away)}</span>
+</div>
+
+<div class="odds-title">${t("demoOdds")}</div>
+
+<div class="odds">
+<button class="odd"
+data-fixture="${fixtureId}"
+data-home="${escapeHtml(home)}"
+data-away="${escapeHtml(away)}"
+data-outcome="home"
+data-odds="${demoOdds.home}">
+<small>1 · ${t("home")}</small>${demoOdds.home.toFixed(2)}
+</button>
+
+<button class="odd"
+data-fixture="${fixtureId}"
+data-home="${escapeHtml(home)}"
+data-away="${escapeHtml(away)}"
+data-outcome="draw"
+data-odds="${demoOdds.draw}">
+<small>X · ${t("draw")}</small>${demoOdds.draw.toFixed(2)}
+</button>
+
+<button class="odd"
+data-fixture="${fixtureId}"
+data-home="${escapeHtml(home)}"
+data-away="${escapeHtml(away)}"
+data-outcome="away"
+data-odds="${demoOdds.away}">
+<small>2 · ${t("away")}</small>${demoOdds.away.toFixed(2)}
+</button>
+</div>
+</div>
+`;
+}
+
+async function loadMatches() {
+const matchesContainer = document.getElementById("matches");
+const status = document.getElementById("loadStatus");
+
+status.textContent = t("loading");
+
+try {
+const response = await fetch("/api/live", {
+cache: "no-store"
+});
+
+if (!response.ok) {
+throw new Error("Server response: " + response.status);
+}
+
+const data = await response.json();
+const matches = data.matches || [];
+
+// Türkische maçlar zuerst / Türkische Spiele zuerst
+matches.sort((a, b) => {
+const aTurkey =
+a.league?.country === "Turkey" ||
+a.league?.country === "Türkiye";
+
+const bTurkey =
+b.league?.country === "Turkey" ||
+b.league?.country === "Türkiye";
+
+return Number(bTurkey) - Number(aTurkey);
+});
+
+if (matches.length === 0) {
+matchesContainer.innerHTML = "";
+status.textContent = t("noMatches");
+return;
+}
+
+matchesContainer.innerHTML = matches
+.map(renderMatch)
+.join("");
+
+status.textContent = t("status") +
+" " + matches.length + " ";
+
+// Auswahl-Buttons aktivieren
+document.querySelectorAll(".odd").forEach(button => {
+button.addEventListener("click", () => {
+selectBet(button);
+});
+});
+
+// Alle gespeicherten Tipps nach Aktualisierung markieren
+selectedBets.forEach((bet, fixtureId) => {
+document.querySelectorAll(".odd").forEach(button => {
+if (
+button.dataset.fixture === String(fixtureId) &&
+button.dataset.outcome === bet.outcome
+) {
+button.classList.add("selected");
+}
+});
+});
+
+} catch (error) {
+console.error(error);
+status.textContent = t("loadError");
+matchesContainer.innerHTML = "";
+}
+}
+
+function selectBet(button) {
+const fixtureId = String(button.dataset.fixture);
+
+const bet = {
+fixtureId: fixtureId,
+home: button.dataset.home,
+away: button.dataset.away,
+outcome: button.dataset.outcome,
+odds: Number(button.dataset.odds)
+};
+
+// Bei diesem Spiel alte Auswahl entfernen
+document.querySelectorAll(".odd").forEach(item => {
+if (String(item.dataset.fixture) === fixtureId) {
+item.classList.remove("selected");
+}
+});
+
+// Neue Auswahl für dieses Spiel speichern
+selectedBets.set(fixtureId, bet);
+
+button.classList.add("selected");
+
+document.getElementById("message").textContent = "";
+
+updateSelectionText();
+updatePotential();
+}
+
+
+function removeSelection(fixtureId) {
+selectedBets.delete(String(fixtureId));
+
+document.querySelectorAll(".odd").forEach(button => {
+if (String(button.dataset.fixture) === String(fixtureId)) {
+button.classList.remove("selected");
+}
+});
+
+updateSelectionText();
+updatePotential();
+}
+
+
+function updateSelectionText() {
+const list = document.getElementById("selectionList");
+const combinedOddsElement = document.getElementById("combinedOdds");
+
+if (selectedBets.size === 0) {
+list.innerHTML =
+`<div class="selection-empty">${escapeHtml(t("choose"))}</div>`;
+
+combinedOddsElement.textContent = "1.00";
+return;
+}
+
+let combinedOdds = 1;
+
+let html = "";
+
+selectedBets.forEach(bet => {
+combinedOdds *= bet.odds;
+
+let outcomeName = t("draw");
+
+if (bet.outcome === "home") {
+outcomeName = t("home");
+}
+
+if (bet.outcome === "away") {
+outcomeName = t("away");
+}
+
+html += `
+<div class="selection-item">
+<button onclick="removeSelection('${escapeHtml(bet.fixtureId)}')">
+×
+</button>
+
+<strong>
+${escapeHtml(bet.home)} – ${escapeHtml(bet.away)}
+</strong>
+
+<small>
+${escapeHtml(outcomeName)}
+· Demo-Quote: ${bet.odds.toFixed(2)}
+</small>
+</div>
+`;
+});
+
+list.innerHTML = html;
+
+combinedOddsElement.textContent = combinedOdds.toFixed(2);
+}
+
+
+
+function updatePotential() {
+const stake = Number(document.getElementById("stake").value);
+
+if (selectedBets.size === 0 || stake <= 0) {
+document.getElementById("potential").textContent = "0 Coins";
+return;
+}
+
+let combinedOdds = 1;
+
+selectedBets.forEach(bet => {
+combinedOdds *= bet.odds;
+});
+
+const potential = stake * combinedOdds;
+
+document.getElementById("potential").textContent =
+potential.toFixed(2) + " Coins";
+}
+
+document.getElementById("stake").addEventListener("input", updatePotential);
+
+function placeBet() {
+const stake = Number(document.getElementById("stake").value);
+const message = document.getElementById("message");
+
+if (selectedBets.size === 0) {
+message.textContent = t("selectFirst");
+return;
+}
+
+if (stake <= 0 || !Number.isFinite(stake)) {
+message.textContent = t("invalidStake");
+return;
+}
+
+if (stake > balance) {
+message.textContent = t("notEnough");
+return;
+}
+
+let combinedOdds = 1;
+
+selectedBets.forEach(bet => {
+combinedOdds *= bet.odds;
+});
+
+const potential = stake * combinedOdds;
+
+balance -= stake;
+
+document.getElementById("balance").textContent = balance;
+
+message.textContent =
+t("accepted") +
+" " + stake + " Coins" +
+" · Kombiquote: " + combinedOdds.toFixed(2) +
+" · Möglicher Gewinn: " + potential.toFixed(2);
+
+selectedBets.clear();
+
+document.querySelectorAll(".odd").forEach(item => {
+item.classList.remove("selected");
+});
+
+updateSelectionText();
+updatePotential();
+}
+
+
+
+// Heutiges Datum automatisch einsetzen
+const dateField = document.getElementById("fixturesDate");
+
+if (dateField && !dateField.value) {
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+dateField.value = today.toISOString().slice(0, 10);
+}
+
+// Spielplan beim Öffnen laden
+loadFixtures();
+
+// Spielplan alle 20 Minuten aktualisieren
+setInterval(loadFixtures, 20 * 60 * 1000);
+
+async function loadFixtures() {
+const dateInput = document.getElementById("fixturesDate");
+const status = document.getElementById("fixturesStatus");
+const list = document.getElementById("fixturesList");
+
+const date = dateInput.value;
+
+if (!date) {
+status.textContent = "Bitte wähle zuerst ein Datum.";
+return;
+}
+
+status.textContent = "Spielplan wird geladen ...";
+list.innerHTML = "";
+
+try {
+const response = await fetch(
+"/api/fixtures?date=" + encodeURIComponent(date)
+);
+
+if (!response.ok) {
+throw new Error("Server-Fehler: " + response.status);
+}
+
+const data = await response.json();
+const matches = data.matches || [];
+
+if (matches.length === 0) {
+status.textContent = "Für dieses Datum wurden keine Spiele gefunden.";
+return;
+}
+
+matches.sort((a, b) => {
+const aTurkey = a.league?.country === "Turkey" ||
+a.league?.country === "Türkiye";
+const bTurkey = b.league?.country === "Turkey" ||
+b.league?.country === "Türkiye";
+
+return Number(bTurkey) - Number(aTurkey);
+});
+
+list.innerHTML = matches.map((match, index) => {
+const home = match.teams?.home?.name || "Heimteam";
+const away = match.teams?.away?.name || "Auswärtsteam";
+
+const homeGoals = match.goals?.home;
+const awayGoals = match.goals?.away;
+
+const score =
+homeGoals !== null && homeGoals !== undefined &&
+awayGoals !== null && awayGoals !== undefined
+? `${homeGoals} : ${awayGoals}`
+: "vs.";
+
+const league = match.league?.name || "";
+const country = match.league?.country || "";
+const statusShort = match.fixture?.status?.short || "";
+
+let time = "";
+
+if (match.fixture?.date) {
+time = new Date(match.fixture.date).toLocaleTimeString(
+"de-DE",
+{ hour: "2-digit", minute: "2-digit" }
+);
+}
+
+let matchStatus = time;
+
+if (statusShort === "1H" || statusShort === "2H") {
+matchStatus = "LIVE " +
+(match.fixture.status.elapsed || "") + "'";
+} else if (statusShort === "HT") {
+matchStatus = "Halbzeit";
+} else if (statusShort === "FT") {
+matchStatus = "Beendet";
+}
+
+return `
+<div class="velora-match-card"
+data-match-index="${index}"
+style="
+background:#102238;
+border:1px solid #2a4359;
+border-radius:12px;
+padding:15px;
+margin-bottom:12px;
+color:white;
+cursor:pointer;
+transition:0.2s;
+"
+onmouseover="this.style.borderColor='#35e0ad'"
+onmouseout="this.style.borderColor='#2a4359'"
+>
+<div style="font-size:13px;color:#9fb5ca;margin-bottom:10px;">
+${country} · ${league}
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:1fr auto 1fr;
+gap:12px;
+align-items:center;
+font-weight:bold;
+">
+<div>${home}</div>
+
+<div style="font-size:20px;color:#f5c451;">
+${score}
+</div>
+
+<div style="text-align:right;">${away}</div>
+</div>
+
+<div style="
+text-align:center;
+margin-top:10px;
+color:#9fb5ca;
+font-size:13px;
+">
+${matchStatus}
+</div>
+
+<div style="
+text-align:center;
+margin-top:12px;
+color:#35e0ad;
+font-size:13px;
+font-weight:bold;
+">
+WETTMÄRKTE ANZEIGEN ›
+</div>
+</div>
+`;
+}).join("");
+
+
+// Spielkarte anklicken und Wettmärkte öffnen
+list.querySelectorAll(".velora-match-card").forEach(card => {
+card.addEventListener("click", () => {
+const index = Number(card.dataset.matchIndex);
+const match = matches[index];
+
+if (match) {
+openVeloraMarkets(match);
+}
+});
+});
+
+
+// Wettmarkt-Fenster
+function openVeloraMarkets(match) {
+const home = match.teams?.home?.name || "Heimteam";
+const away = match.teams?.away?.name || "Auswärtsteam";
+
+const oldModal = document.getElementById("velora-market-modal");
+if (oldModal) oldModal.remove();
+
+const modal = document.createElement("div");
+modal.id = "velora-market-modal";
+
+modal.style.cssText = `
+position:fixed;
+inset:0;
+z-index:99999;
+background:rgba(0,0,0,0.82);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+overflow-y:auto;
+`;
+
+const markets = [
+{
+title: "Spielausgang",
+options: [
+{ name: "Heimsieg", odd: 2.10 },
+{ name: "Unentschieden", odd: 3.20 },
+{ name: "Auswärtssieg", odd: 3.40 }
+]
+},
+{
+title: "Über / Unter Tore",
+options: [
+{ name: "Über 1,5 Tore", odd: 1.35 },
+{ name: "Über 2,5 Tore", odd: 1.85 },
+{ name: "Über 3,5 Tore", odd: 2.60 },
+{ name: "Unter 2,5 Tore", odd: 1.95 }
+]
+},
+{
+title: "Beide Teams treffen",
+options: [
+{ name: "Ja", odd: 1.75 },
+{ name: "Nein", odd: 2.00 }
+]
+},
+{
+title: "Rote Karte im Spiel",
+options: [
+{ name: "Rote Karte – Ja", odd: 3.50 },
+{ name: "Rote Karte – Nein", odd: 1.25 }
+]
+},
+{
+title: "Gelbe Karten",
+options: [
+{ name: "Über 3,5 gelbe Karten", odd: 1.70 },
+{ name: "Über 4,5 gelbe Karten", odd: 2.10 },
+{ name: "Unter 4,5 gelbe Karten", odd: 1.75 }
+]
+},
+{
+title: "Ecken",
+options: [
+{ name: "Über 8,5 Ecken", odd: 1.80 },
+{ name: "Über 9,5 Ecken", odd: 2.10 },
+{ name: "Unter 9,5 Ecken", odd: 1.75 }
+]
+}
+];
+
+let selectedPick = null;
+
+modal.innerHTML = `
+<div style="
+background:#0d1b2a;
+border:1px solid #2a4359;
+border-radius:16px;
+padding:20px;
+width:100%;
+max-width:650px;
+max-height:90vh;
+overflow-y:auto;
+color:white;
+">
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+">
+<h2 style="margin:0;font-size:22px;">
+${home} – ${away}
+</h2>
+
+<button id="velora-close-modal"
+style="
+background:#26394c;
+color:white;
+border:0;
+border-radius:8px;
+padding:10px 14px;
+cursor:pointer;
+">
+✕
+</button>
+</div>
+
+<div style="
+color:#35e0ad;
+font-size:13px;
+margin-bottom:18px;
+">
+WETTMÄRKTE · QUOTEN
+</div>
+
+${markets.map((market, marketIndex) => `
+<div style="
+background:#14283b;
+border-radius:10px;
+padding:14px;
+margin-bottom:12px;
+">
+<h3 style="
+margin:0 0 12px;
+font-size:16px;
+">
+${market.title}
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:8px;
+">
+${market.options.map((option, optionIndex) => `
+<button
+class="velora-market-option"
+data-market="${marketIndex}"
+data-option="${optionIndex}"
+style="
+background:#203b53;
+color:white;
+border:1px solid #36536b;
+border-radius:8px;
+padding:12px 8px;
+cursor:pointer;
+text-align:center;
+"
+>
+<div style="font-size:13px;margin-bottom:6px;">
+${option.name}
+</div>
+<strong style="color:#f5c451;font-size:17px;">
+${option.odd.toFixed(2)}
+</strong>
+</button>
+`).join("")}
+</div>
+</div>
+`).join("")}
+
+<div id="velora-selected-pick"
+style="
+background:#203b53;
+padding:12px;
+border-radius:8px;
+margin:15px 0;
+color:#c5d5e5;
+">
+Bitte wähle einen Tipp aus.
+</div>
+
+<button id="velora-add-pick"
+style="
+width:100%;
+background:#35e0ad;
+color:#06251d;
+border:0;
+border-radius:10px;
+padding:15px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+">
+TIPP AUSWÄHLEN
+</button>
+
+<p style="
+color:#9fb5ca;
+font-size:12px;
+line-height:1.5;
+margin-top:12px;
+">
+Echtgeld-Einsätze sind möglich.
+</p>
+</div>
+`;
+
+document.body.appendChild(modal);
+
+modal.querySelector("#velora-close-modal").onclick = () => {
+modal.remove();
+};
+
+modal.addEventListener("click", event => {
+if (event.target === modal) {
+modal.remove();
+}
+});
+
+modal.querySelectorAll(".velora-market-option").forEach(button => {
+button.addEventListener("click", () => {
+const marketIndex = Number(button.dataset.market);
+const optionIndex = Number(button.dataset.option);
+
+const market = markets[marketIndex];
+const option = market.options[optionIndex];
+
+selectedPick = {
+home,
+away,
+market: market.title,
+selection: option.name,
+odd: option.odd
+};
+
+modal.querySelectorAll(".velora-market-option").forEach(item => {
+item.style.background = "#203b53";
+item.style.borderColor = "#36536b";
+});
+
+button.style.background = "#126c58";
+button.style.borderColor = "#35e0ad";
+
+modal.querySelector("#velora-selected-pick").innerHTML = `
+<strong style="color:#35e0ad;">Ausgewählt:</strong><br>
+${market.title} – ${option.name}<br>
+Quote: <strong style="color:#f5c451;">${option.odd.toFixed(2)}</strong>
+`;
+
+modal.querySelector("#velora-add-pick").textContent =
+"TIPP AUSWÄHLEN";
+});
+});
+
+modal.querySelector("#velora-add-pick").onclick = () => {
+if (!selectedPick) {
+alert("Bitte zuerst einen Tipp auswählen.");
+return;
+}
+
+window.veloraSelectedPick = selectedPick;
+
+window.dispatchEvent(
+new CustomEvent("veloraPickSelected", {
+detail: selectedPick
+})
+);
+
+modal.remove();
+
+alert(
+"Tipp ausgewählt: " +
+selectedPick.selection +
+" – Quote " +
+selectedPick.odd.toFixed(2)
+);
+};
+}
+
+
+
+status.textContent =
+matches.length + " Spiele für " + date + " gefunden.";
+
+} catch (error) {
+console.error(error);
+status.textContent =
+"Fehler beim Laden. Prüfe, ob der Server läuft.";
+}
+}
+// Standardmäßig Spiele von morgen anzeigen
+const fixturesDateInput = document.getElementById("fixturesDate");
+
+if (fixturesDateInput) {
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+
+const year = tomorrow.getFullYear();
+const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+const day = String(tomorrow.getDate()).padStart(2, "0");
+
+fixturesDateInput.value = `${year}-${month}-${day}`;
+
+// Spielplan automatisch laden
+loadFixtures();
+
+// Bei Änderung des Datums neu laden
+fixturesDateInput.addEventListener("change", loadFixtures);
+}
+</script>
+
+</body>
+</html>
